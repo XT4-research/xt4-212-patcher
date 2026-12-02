@@ -107,6 +107,7 @@ FWUP0024_DAT=/path/to/stock/FWUP0024.DAT python -m unittest discover -s tests -v
 
 ### 5. Acknowledgments
 
+- Thank you to all the wonderful friends who helped test on real cameras, requested features, and assisted with debugging — your feedback made it possible to refine and improve this firmware step by step.
 - Special thanks to **[nice-winter/fuji-xt4-firmware-reverse](https://github.com/nice-winter/fuji-xt4-firmware-reverse)** for helping organize, cross-reference, and document earlier-stage reverse-engineering notes and development materials from this project (as well as contributing a standalone Simplified-Chinese UI locale patch tool).
 
 ---
@@ -216,4 +217,5 @@ FWUP0024_DAT=/path/to/stock/FWUP0024.DAT python -m unittest discover -s tests -v
 
 ### 五、致谢（Acknowledgments）
 
+- 感谢所有可爱的帮忙测试、提要求和协助 Debug 的朋友们——正是有了你们一次次的实机反馈与建议，这个固件才能一点一点打磨优化。
 - 感谢 **[nice-winter/fuji-xt4-firmware-reverse](https://github.com/nice-winter/fuji-xt4-firmware-reverse)** 仓库协助整理、交叉核对并系统化归档本项目早期开发过程中产出的逆向分析资料与固件结构笔记（并补充了独立可用的简体中文 UI 文本补丁工具）。
