@@ -218,13 +218,13 @@ def validate_container(data: bytes | bytearray, verify_lz: bool = True) -> dict:
 def validate_stock_firmware(stock: bytes) -> None:
     if len(stock) != STOCK_LEN:
         raise PatchError(
-            f"原厂固件大小不匹配：{len(stock)} 字节（需要 X-T4 v2.12 原厂 FWUP0024.DAT，{STOCK_LEN} 字节）。"
+            f"Stock firmware size mismatch: {len(stock)} bytes (expected {STOCK_LEN} bytes for X-T4 v2.12 FWUP0024.DAT)."
         )
     digest = sha256_hex(stock)
     if digest != STOCK_SHA256:
         raise PatchError(
-            f"原厂固件 SHA-256 不匹配：\n  实际: {digest}\n  期望: {STOCK_SHA256}\n"
-            "请确认输入的是未经修改的官方 FUJIFILM X-T4 v2.12 FWUP0024.DAT。"
+            f"Stock firmware SHA-256 mismatch:\n  actual:   {digest}\n  expected: {STOCK_SHA256}\n"
+            "Please provide an unmodified official FUJIFILM X-T4 v2.12 FWUP0024.DAT."
         )
     validate_container(stock, verify_lz=False)
 
@@ -386,11 +386,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.stock_dat is None:
-            raise PatchError("请提供原厂 X-T4 v2.12 FWUP0024.DAT 路径，或使用 --verify 检查已有文件。")
+            raise PatchError("Please provide the path to stock X-T4 v2.12 FWUP0024.DAT, or use --verify.")
         if not args.stock_dat.is_file():
-            raise PatchError(f"找不到原厂固件文件：{args.stock_dat}")
+            raise PatchError(f"Stock firmware file not found: {args.stock_dat}")
         if not args.patch.is_file():
-            raise PatchError(f"找不到增量补丁文件：{args.patch}")
+            raise PatchError(f"Delta patch file not found: {args.patch}")
 
         results = build_variants(
             stock_path=args.stock_dat,
@@ -399,14 +399,14 @@ def main(argv: list[str] | None = None) -> int:
             variant=args.variant,
             verify_lz=not args.skip_lz_verify,
         )
-        print("成功生成并校验以下固件文件：")
+        print("Successfully built and verified:")
         for label, path, digest in results:
             print(f"  [{label}] {path}  (SHA-256: {digest})")
-        print(f"  校验清单: {args.output_dir / 'SHA256SUMS.txt'}")
-        print("提示：刷写相机前请将选定版本的文件重命名为 FWUP0024.DAT 并复制到格式化后的 SD 卡根目录。")
+        print(f"  [sha256]  {args.output_dir / 'SHA256SUMS.txt'}")
+        print("Note: Rename the chosen output file to FWUP0024.DAT before copying to your SD card root.")
         return 0
     except PatchError as exc:
-        print(f"错误: {exc}", file=sys.stderr)
+        print(f"Error: {exc}", file=sys.stderr)
         return 1
 
 
