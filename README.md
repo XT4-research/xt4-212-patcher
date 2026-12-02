@@ -24,7 +24,13 @@
 | 变体 | 输出文件名 | 文件大小 | SHA-256 | EXIF 机型名 | 适用场景 |
 | --- | --- | --- | --- | --- | --- |
 | `xt4exif` | `FWUP0024_xt4exif.DAT` | `51,278,280 B` | `fa8bc4f1ccddc972529a6469bdb14b558b37cbd3a7dc0681145a5b03a6fa26a0` | `X-T4` | 保留原厂机型名，兼容所有以 X-T4 识别配置文件的后期软件 |
-| `xm5exif` | `FWUP0024_xm5exif.DAT` | `51,278,280 B` | `9963a7936bb67cc5990cc1bd2d1b84c4d99e3d16115539d4b614e0b56130683c` | `X-M5` | 方便在 Lightroom / Capture One 等软件中按 X-M5 原生识别 REALA ACE 配置文件 |
+| `xm5exif` | `FWUP0024_xm5exif.DAT` | `51,278,280 B` | `9963a7936bb67cc5990cc1bd2d1b84c4d99e3d16115539d4b614e0b56130683c` | `X-M5` | 方便在 Lightroom / Capture One 等软件中直接应用 NOSTALGIC Neg. 与 REALA ACE 胶片模拟 |
+
+### 后期软件（Capture One / ACR / Lightroom）使用说明与版本选择建议
+
+- **RAW 默认呈现单色现象**：由于固件中 `NOSTALGIC Neg. (NN)` 与 `REALA ACE (RA)` 复用了原厂 `Monochrome`（黑白）与 `Sepia`（怀旧褐色）的胶片模拟枚举（enum）槽位，机内直出 JPG 正常为彩色，但使用该枚举拍摄的 RAF 原始文件在 **Capture One** 或 **Adobe Camera Raw (ACR) / Lightroom** 中打开时，软件会按原始枚举默认渲染为单色/褐色；导入后只需在后期软件的「相机配置文件 / 胶片模拟曲线」中手动切换即可。
+- **为什么提供 `X-M5` EXIF 版本（`xm5exif`）**：将 EXIF 机型名替换为 `X-M5` 是为了方便在 Capture One、ACR / Lightroom 等支持 X-M5 的后期软件中，直接在配置文件列表中选择并应用 `NOSTALGIC Neg.` 与 `REALA ACE` 两个新胶片模拟（原厂 X-T4 配置文件列表通常不包含这两项）。
+- **兼容性回退建议**：如果遇到部分旧版后期软件、第三方插件或工作流无法正常打开/识别 `X-M5` EXIF 的 RAF 文件，请选择保留原厂 `X-T4` EXIF 机型名的 `xt4exif` 版本（`FWUP0024_xt4exif.DAT`）。
 
 ---
 
