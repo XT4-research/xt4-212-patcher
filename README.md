@@ -90,3 +90,10 @@ python -m unittest discover -s tests -v
 # 若本地有原厂固件，可通过环境变量运行完整端到端字节级一致性测试
 FWUP0024_DAT=/path/to/stock/FWUP0024.DAT python -m unittest discover -s tests -v
 ```
+
+---
+
+## 五、致谢（Acknowledgments）
+
+- 感谢 **[nice-winter/fuji-xt4-firmware-reverse](https://github.com/nice-winter/fuji-xt4-firmware-reverse)** 仓库协助整理、交叉核对并系统化归档本项目早期开发过程中产出的逆向分析资料与固件结构笔记（并补充了独立可用的简体中文 UI 文本补丁工具）。
+
